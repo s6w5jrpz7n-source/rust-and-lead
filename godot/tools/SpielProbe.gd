@@ -43,6 +43,7 @@ func _ready() -> void:
 	var buehne = wurzel.get("_buehne")
 	await _orte_durchgehen(wurzel, buehne)
 	await _maus_echt(buehne)
+	await _figuren_treffen(wurzel, buehne)
 	await _tagebuch(wurzel)
 	await _gespraeche(wurzel)
 
@@ -219,6 +220,45 @@ func _maus_echt(buehne) -> void:
 ## Test, der etwas anderes prueft als sein Name sagt.
 ##
 ## `true` heisst „die Koordinate ist schon lokal" und schaltet die Umrechnung ab.
+## Auf jede Figur klicken -- und zwar DORT, WO SIE GEMALT IST.
+##
+## Das ist die Probe auf den Fehler, der gemeldet wurde: Silas war unerreichbar, weil sein
+## anklickbares Rechteck 202 px tiefer sass als sein Bild. Wer ihm an die Brust klickte, traf
+## nichts, und die Figur lief stattdessen spazieren.
+##
+## Geprueft wird an fuenf Stellen der gemalten Flaeche, nicht nur in der Mitte: Kopf, Brust,
+## Mitte, Huefte, Fuesse. Eine Figur, die man nur am Bauch anklicken kann, ist nicht in
+## Ordnung.
+func _figuren_treffen(wurzel: Node, buehne) -> void:
+	for ort in OrtDaten.alle():
+		for e in OrtDaten.sprites(ort):
+			if not bool(e.get("person", false)):
+				continue
+			Welt.neu()
+			buehne.betreten(ort)
+			await get_tree().process_frame
+			var f: Rect2 = e["feld"] as Rect2
+			var kennung: String = str(e["kennung"])
+			var stellen: Array = [
+				["Kopf",   Vector2(f.position.x + f.size.x * 0.5, f.position.y + f.size.y * 0.10)],
+				["Brust",  Vector2(f.position.x + f.size.x * 0.5, f.position.y + f.size.y * 0.30)],
+				["Mitte",  f.get_center()],
+				["Huefte", Vector2(f.position.x + f.size.x * 0.5, f.position.y + f.size.y * 0.70)],
+				["Fuesse", Vector2(f.position.x + f.size.x * 0.5, f.position.y + f.size.y * 0.92)],
+			]
+			var daneben: Array = []
+			for st in stellen:
+				var getroffen: String = OrtDaten.punkt_bei(ort, st[1] as Vector2, Welt.sicht_pruefer())
+				_klicks += 1
+				if getroffen != kennung:
+					daneben.append("%s->%s" % [str(st[0]), "nichts" if getroffen == "" else getroffen])
+			if daneben.is_empty():
+				_sagen("%-10s %-9s an allen fuenf Stellen anklickbar" % [ort, kennung])
+			else:
+				_fehler("%s/%s nicht anklickbar: %s" % [ort, kennung, ", ".join(daneben)])
+			_geprueft += 1
+
+
 func _maus_bewegen(wo: Vector2) -> void:
 	var e := InputEventMouseMotion.new()
 	e.position = wo

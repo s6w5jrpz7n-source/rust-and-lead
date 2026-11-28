@@ -584,14 +584,14 @@ func _zeichne_sprite(eintrag: Dictionary) -> void:
 	var fuss: Vector2 = eintrag["fuss"] as Vector2
 
 	if bool(eintrag.get("person", false)):
-		var hoehe: float = OrtDaten.FIGUR_HOEHE * float(eintrag.get("groesse", 1.0)) \
-			* OrtDaten.groesse_bei(_ort, fuss.y)
-		var breite: float = hoehe * float(bild.get_width()) / float(bild.get_height())
+		# Dasselbe Feld, in das auch geklickt wird. Die Formel steht EINMAL, in
+		# `OrtDaten.feld()` -- vorher stand sie hier und das anklickbare Rechteck daneben
+		# in den Daten, und die beiden liefen auseinander.
+		var gemalt: Rect2 = eintrag["feld"] as Rect2
 		draw_set_transform(fuss, 0.0, Vector2(1.0, 0.26))
-		draw_circle(Vector2.ZERO, breite * 0.40, Color(0.0, 0.0, 0.0, 0.28))
+		draw_circle(Vector2.ZERO, gemalt.size.x * 0.40, Color(0.0, 0.0, 0.0, 0.28))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		draw_texture_rect(bild, Rect2(fuss - Vector2(breite * 0.5, hoehe),
-			Vector2(breite, hoehe)), false)
+		draw_texture_rect(bild, gemalt, false)
 		return
 
 	# Gegenstand: ins Rechteck, Seitenverhaeltnis behalten, unten mittig verankert.

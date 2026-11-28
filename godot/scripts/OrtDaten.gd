@@ -141,9 +141,9 @@ const ORTE: Dictionary = {
 		"farben": [Color(0.42, 0.33, 0.24), Color(0.30, 0.25, 0.21), Color(0.19, 0.16, 0.14)],
 		# Am gemalten Bild eingemessen (1280x720, also 1:1 zum Spielrahmen).
 		"flaeche": [
-			Vector2(620.0, 715.0), Vector2(1275.0, 715.0), Vector2(1275.0, 565.0),
+			Vector2(450.0, 718.0), Vector2(1275.0, 718.0), Vector2(1275.0, 565.0),
 			Vector2(1050.0, 505.0), Vector2(880.0, 465.0), Vector2(700.0, 455.0),
-			Vector2(545.0, 465.0), Vector2(440.0, 505.0), Vector2(520.0, 600.0),
+			Vector2(545.0, 465.0), Vector2(440.0, 505.0), Vector2(500.0, 610.0),
 		],
 		"sperren": [Rect2(970.0, 555.0, 70.0, 95.0),],
 		"tiefe": [455.0, 715.0, 1.17, 2.03],
@@ -375,7 +375,7 @@ const ORTE: Dictionary = {
 				"steht": Vector2(487.0, 548.0),
 				"groesse": 0.85,
 				"name": "Dolores am Brunnenrand",
-				"rect": Rect2(440.0, 400.0, 95.0, 150.0),
+				"rect": Rect2(417.0, 286.0, 139.0, 262.0),
 				"hin": Vector2(480.0, 560.0),
 				"person": "dolores",
 				"ansehen": "Eine alte Frau mit einer Drehorgel, die seit Jahren dieselben drei Walzen spielt. Sie sieht einen an, als kenne sie einen.",
@@ -435,9 +435,9 @@ const ORTE: Dictionary = {
 		"farben": [Color(0.26, 0.17, 0.11), Color(0.34, 0.22, 0.13), Color(0.18, 0.13, 0.10)],
 		# Am gemalten Bild eingemessen (1280x720, also 1:1 zum Spielrahmen).
 		"flaeche": [
-			Vector2(430.0, 715.0), Vector2(1180.0, 715.0), Vector2(1180.0, 560.0),
-			Vector2(1120.0, 520.0), Vector2(960.0, 500.0), Vector2(780.0, 525.0),
-			Vector2(640.0, 580.0), Vector2(520.0, 650.0),
+			Vector2(400.0, 718.0), Vector2(1250.0, 718.0), Vector2(1250.0, 565.0),
+			Vector2(1130.0, 518.0), Vector2(960.0, 498.0), Vector2(780.0, 522.0),
+			Vector2(640.0, 578.0), Vector2(500.0, 648.0),
 		],
 		"sperren": [Rect2(885.0, 515.0, 165.0, 205.0), Rect2(1040.0, 580.0, 240.0, 140.0), Rect2(450.0, 525.0, 115.0, 125.0), Rect2(855.0, 425.0, 205.0, 135.0),],
 		"tiefe": [505.0, 700.0, 1.18, 1.97],
@@ -453,7 +453,7 @@ const ORTE: Dictionary = {
 				"steht": Vector2(430.0, 660.0),
 				"groesse": 0.95,
 				"name": "Mamma „Rusty“ Mabel",
-				"rect": Rect2(150.0, 330.0, 200.0, 300.0),
+				"rect": Rect2(345.0, 299.0, 169.0, 361.0),
 				"hin": Vector2(540.0, 672.0),
 				"person": "mabel",
 				"ansehen": "Eine Frau um die fünfzig hinter der Theke, Unterarme wie Ankerketten. Sie wischt ein Glas, das schon trocken ist, weil ihre Hände etwas tun müssen, während sie einen abschätzt.",
@@ -478,7 +478,7 @@ const ORTE: Dictionary = {
 				"steht": Vector2(822.0, 632.0),
 				"groesse": 1.05,
 				"name": "Gideon Cross",
-				"rect": Rect2(855.0, 400.0, 210.0, 160.0),
+				"rect": Rect2(730.0, 258.0, 183.0, 374.0),
 				"hin": Vector2(840.0, 640.0),
 				"person": "gideon",
 				"ansehen": "Ein breiter Mann an einem Tisch, mit dem Rücken zur Wand und freiem Blick zur Tür. Vor ihm ein Glas, das er nicht anfasst.",
@@ -513,12 +513,12 @@ const ORTE: Dictionary = {
 		"farben": [Color(0.22, 0.14, 0.10), Color(0.42, 0.21, 0.09), Color(0.16, 0.12, 0.10)],
 		# Am gemalten Bild eingemessen (1280x720, also 1:1 zum Spielrahmen).
 		"flaeche": [
-			Vector2(150.0, 715.0), Vector2(855.0, 715.0), Vector2(855.0, 640.0),
-			Vector2(790.0, 598.0), Vector2(640.0, 578.0), Vector2(470.0, 585.0),
-			Vector2(300.0, 605.0), Vector2(175.0, 650.0),
+			Vector2(140.0, 718.0), Vector2(900.0, 718.0), Vector2(900.0, 640.0),
+			Vector2(800.0, 596.0), Vector2(640.0, 572.0), Vector2(470.0, 580.0),
+			Vector2(300.0, 600.0), Vector2(165.0, 648.0),
 		],
 		"sperren": [Rect2(300.0, 565.0, 235.0, 155.0),],
-		"tiefe": [578.0, 715.0, 2.03, 2.59],
+		"tiefe": [572.0, 718.0, 2.03, 2.59],
 		"start": Vector2(640.0, 665.0),
 		"punkte": {
 			"silas": {
@@ -526,7 +526,7 @@ const ORTE: Dictionary = {
 				"steht": Vector2(625.0, 660.0),
 				"groesse": 0.95,
 				"name": "Silas „Kupferauge“ Finch",
-				"rect": Rect2(545.0, 390.0, 160.0, 290.0),
+				"rect": Rect2(532.0, 188.0, 185.0, 472.0),
 				"hin": Vector2(660.0, 658.0),
 				"person": "silas",
 				"ansehen": "Ein alter Schmied, Lederschurz, Hände wie Werkzeug. Das linke Auge ist aus Kupfer und Glas und sitzt nicht ganz gerade in der Höhle.",
@@ -574,9 +574,9 @@ const ORTE: Dictionary = {
 		"farben": [Color(0.20, 0.21, 0.19), Color(0.28, 0.28, 0.25), Color(0.15, 0.16, 0.15)],
 		# Am gemalten Bild eingemessen (1280x720, also 1:1 zum Spielrahmen).
 		"flaeche": [
-			Vector2(330.0, 715.0), Vector2(1000.0, 715.0), Vector2(1000.0, 640.0),
-			Vector2(900.0, 620.0), Vector2(700.0, 640.0), Vector2(480.0, 660.0),
-			Vector2(360.0, 680.0),
+			Vector2(120.0, 718.0), Vector2(1260.0, 718.0), Vector2(1260.0, 660.0),
+			Vector2(1120.0, 640.0), Vector2(950.0, 628.0), Vector2(700.0, 618.0),
+			Vector2(430.0, 628.0), Vector2(200.0, 660.0),
 		],
 		"sperren": [Rect2(745.0, 600.0, 110.0, 75.0),],
 		"tiefe": [620.0, 715.0, 2.38, 2.82],
@@ -587,7 +587,7 @@ const ORTE: Dictionary = {
 				"steht": Vector2(920.0, 665.0),
 				"groesse": 1.00,
 				"name": "Doc Aris",
-				"rect": Rect2(860.0, 330.0, 150.0, 300.0),
+				"rect": Rect2(827.0, 121.0, 185.0, 544.0),
 				"hin": Vector2(905.0, 678.0),
 				"person": "doc",
 				"ansehen": "Ein hagerer Mann mit Schürze, auf der zwei Arten Blut trocknen. Er wäscht sich die Hände länger, als nötig wäre.",
@@ -707,9 +707,9 @@ const ORTE: Dictionary = {
 		"bild": "res://assets/orte/mine_ebene1.webp",
 		"farben": [Color(0.30, 0.22, 0.14), Color(0.38, 0.27, 0.16), Color(0.22, 0.17, 0.12)],
 		"flaeche": [
-			Vector2(250.0, 715.0), Vector2(1020.0, 715.0), Vector2(960.0, 600.0),
-			Vector2(880.0, 530.0), Vector2(700.0, 520.0), Vector2(540.0, 560.0),
-			Vector2(360.0, 630.0),
+			Vector2(120.0, 718.0), Vector2(1200.0, 718.0), Vector2(1120.0, 620.0),
+			Vector2(960.0, 540.0), Vector2(760.0, 515.0), Vector2(580.0, 545.0),
+			Vector2(380.0, 620.0), Vector2(200.0, 680.0),
 		],
 		"sperren": [Rect2(100.0, 495.0, 520.0, 70.0), Rect2(900.0, 555.0, 330.0, 105.0)],
 		"flucht": Vector2(820.0, 400.0),
@@ -765,14 +765,14 @@ const ORTE: Dictionary = {
 		"bild": "res://assets/orte/mine_ebene2.webp",
 		"farben": [Color(0.26, 0.18, 0.11), Color(0.34, 0.23, 0.13), Color(0.19, 0.14, 0.10)],
 		"flaeche": [
-			Vector2(440.0, 715.0), Vector2(1240.0, 715.0), Vector2(1210.0, 635.0),
-			Vector2(980.0, 620.0), Vector2(760.0, 640.0), Vector2(560.0, 665.0),
-			Vector2(450.0, 695.0),
+			Vector2(150.0, 718.0), Vector2(1260.0, 718.0), Vector2(1230.0, 630.0),
+			Vector2(1000.0, 612.0), Vector2(760.0, 630.0), Vector2(520.0, 655.0),
+			Vector2(300.0, 680.0),
 		],
 		"sperren": [Rect2(555.0, 520.0, 400.0, 115.0)],
 		"flucht": Vector2(980.0, 330.0),
 		# Eingemessen am Hunt (1,5 m hoch, 280 px bei y=630).
-		"tiefe": [630.0, 715.0, 1.60, 1.90],
+		"tiefe": [612.0, 718.0, 1.55, 1.92],
 		"start": Vector2(900.0, 680.0),
 		"punkte": {
 			"zeichnung": {
@@ -1004,8 +1004,8 @@ const ORTE: Dictionary = {
 		},
 		"farben": [Color(0.30, 0.20, 0.12), Color(0.38, 0.26, 0.15), Color(0.21, 0.15, 0.10)],
 		"flaeche": [
-			Vector2(600.0, 715.0), Vector2(1080.0, 715.0), Vector2(1060.0, 600.0),
-			Vector2(1000.0, 585.0), Vector2(860.0, 612.0), Vector2(700.0, 630.0),
+			Vector2(600.0, 718.0), Vector2(1180.0, 718.0), Vector2(1160.0, 600.0),
+			Vector2(1040.0, 582.0), Vector2(880.0, 606.0), Vector2(700.0, 628.0),
 		],
 		"flucht": Vector2(870.0, 300.0),
 		# Die Lauffläche reicht absichtlich NICHT bis vor das Glas, und der Standpunkt am
@@ -1266,9 +1266,56 @@ static func sprites(kennung: String, sichtbar: Callable = Callable()) -> Array:
 			"fuss": (p["steht"] as Vector2) if ist_person else Vector2(
 				rect.position.x + rect.size.x * 0.5, rect.end.y),
 			"rect": rect,
+			"feld": feld(kennung, p),
 			"groesse": float(p.get("groesse", 1.0)),
 		})
 	return raus
+
+
+
+## Seitenverhaeltnis eines Sprites, einmal geladen und gemerkt.
+static var _verhaeltnis: Dictionary = {}
+
+
+static func _bild_verhaeltnis(pfad: String) -> float:
+	if _verhaeltnis.has(pfad):
+		return float(_verhaeltnis[pfad])
+	var v: float = 0.0
+	if pfad != "" and ResourceLoader.exists(pfad):
+		var t: Texture2D = load(pfad) as Texture2D
+		if t != null and t.get_height() > 0:
+			v = float(t.get_width()) / float(t.get_height())
+	_verhaeltnis[pfad] = v
+	return v
+
+
+## Das Feld, das ein Hotspot WIRKLICH einnimmt.
+##
+## Fuer alles Unbewegte ist das `rect`, von Hand am Gemaelde eingemessen. Fuer eine FIGUR
+## nicht: Die wird nicht in ihr Rechteck gemalt, sondern an ihrem Fusspunkt verankert und
+## bekommt ihre Hoehe aus der Tiefenstaffelung, ihre Breite aus dem Seitenverhaeltnis des
+## Bildes. Wer das Rechteck daneben von Hand pflegt, pflegt dieselbe Zahl zweimal.
+##
+## Und das ging schief: Als Mabel und Gideon im Saloon an ihre richtigen Fusspunkte rueckten,
+## blieben ihre Rechtecke stehen. Mabel war danach zu 97 %% woanders anklickbar, als sie zu
+## sehen war, Silas ragte 202 px ueber sein Feld hinaus -- wer ihm an die Brust klickte, traf
+## nichts, und die Figur lief stattdessen spazieren. Von aussen sieht das aus, als sei die
+## Person unerreichbar, und genau so wurde es gemeldet.
+##
+## Deshalb wird das Feld einer Figur jetzt GERECHNET, mit derselben Formel, die sie zeichnet.
+## Die beiden koennen nicht mehr auseinanderlaufen, weil es nur noch eine Zahl gibt. `rect`
+## bleibt als Rueckfall, wenn das Bild fehlt.
+static func feld(kennung: String, p: Dictionary) -> Rect2:
+	var rect: Rect2 = p.get("rect", Rect2()) as Rect2
+	if not p.has("steht"):
+		return rect
+	var v: float = _bild_verhaeltnis(str(p.get("sprite", "")))
+	if v <= 0.0:
+		return rect
+	var fuss: Vector2 = p["steht"] as Vector2
+	var h: float = FIGUR_HOEHE * float(p.get("groesse", 1.0)) * groesse_bei(kennung, fuss.y)
+	var b: float = h * v
+	return Rect2(fuss - Vector2(b * 0.5, h), Vector2(b, h))
 
 
 ## Welcher Punkt liegt unter `wo`?
@@ -1285,7 +1332,7 @@ static func punkt_bei(kennung: String, wo: Vector2, sichtbar: Callable = Callabl
 		var p: Dictionary = alle_p[k] as Dictionary
 		if sichtbar.is_valid() and not bool(sichtbar.call(k, p)):
 			continue
-		var r: Rect2 = p.get("rect", Rect2()) as Rect2
+		var r: Rect2 = feld(kennung, p)
 		if not r.has_point(wo):
 			continue
 		var f: float = r.size.x * r.size.y
