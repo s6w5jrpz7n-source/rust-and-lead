@@ -177,22 +177,30 @@ sagen, ob sich die Bühne aufbaut, und die Probe nicht, ob die Zahlen stimmen.
     0 Rahmen", grün, ohne die Strecke ein einziges Mal benutzt zu haben. → Den **weitesten**
     Punkt nehmen und ausdrücklich fehlschlagen, wenn null Rahmen vergehen.
 
+23. **`[0-9]*` trifft auch NULL Ziffern.** Ein `sed "s/'index.pck': [0-9]*/'index.pck': 25523856/"`
+    sollte eine Zahl austauschen und traf zusätzlich zwei Stellen ohne Zahl: die Teileliste
+    `'index.pck':  [...]` und den Ausdruck `'index.pck': GROESSE[...]`. Aus gültigem
+    JavaScript wurde „Invalid or unexpected token" — und die Seite zeigte **keine
+    Fehlermeldung**, sie blieb einfach beim Startknopf stehen, weil das Skript gar nicht
+    erst geladen hatte. → `[0-9][0-9]*` schreiben, besser: ein Skript mit einem verankerten
+    Muster, das fehlschlägt statt danebenzutreffen (`web/groesse_eintragen.py`).
+
 ## Über das Spiel reden
 
-23. **Nichts über das Spiel behaupten, was nicht in dieser Sitzung nachgesehen wurde.**
+24. **Nichts über das Spiel behaupten, was nicht in dieser Sitzung nachgesehen wurde.**
     Zwei falsche Aussagen gingen so raus: dass Praxis und Waffenlager am Nordtor liegen (gilt
     nur für die im Code gebaute Ersatzstadt) und dass die Portraits nie erscheinen (sie
     erscheinen, `DialogBox.show_line` lädt sie).
 
 ## Umgebung
 
-24. **Der Azure-Schlüssel ist ein Passwort.** Nicht ins Repo, nicht in eine Datei im
+25. **Der Azure-Schlüssel ist ein Passwort.** Nicht ins Repo, nicht in eine Datei im
     Projektordner, nicht in den Chat.
 
-25. **`s6w5jrpz7n-source` ist ein Sitzungskonto, nicht das Konto des Nutzers.** Dessen eigener
+26. **`s6w5jrpz7n-source` ist ein Sitzungskonto, nicht das Konto des Nutzers.** Dessen eigener
     GitHub-Name ist `donlocky` und hat auf dieses Repo **keinen Schreibzugriff**.
 
-26. **Was nicht gepusht ist, ist weg.** Ein Commit im Arbeitsordner einer Sitzung überlebt die
+27. **Was nicht gepusht ist, ist weg.** Ein Commit im Arbeitsordner einer Sitzung überlebt die
     Sitzung nicht. Der Commit mit dem gemeinsamen HUD ging so verloren, und diese Datei
     gleich mit.
 

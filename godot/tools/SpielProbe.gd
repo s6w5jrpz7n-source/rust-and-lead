@@ -43,6 +43,7 @@ func _ready() -> void:
 	var buehne = wurzel.get("_buehne")
 	await _orte_durchgehen(wurzel, buehne)
 	await _maus_echt(buehne)
+	await _laufzyklus(buehne)
 	await _figuren_treffen(wurzel, buehne)
 	await _tagebuch(wurzel)
 	await _gespraeche(wurzel)
@@ -220,6 +221,72 @@ func _maus_echt(buehne) -> void:
 ## Test, der etwas anderes prueft als sein Name sagt.
 ##
 ## `true` heisst „die Koordinate ist schon lokal" und schaltet die Umrechnung ab.
+## Wechselt der Gang wirklich die Haltung, oder rutscht ein Standbild ueber den Boden?
+##
+## Gemeldet wurde "Laufanimation", und das war berechtigt: Geliefert sind drei Bilder --
+## stehend, nach links, nach rechts. Das sind RICHTUNGEN, keine Phasen. Beim Laufen stand
+## ein einziges, eingefrorenes Bild auf dem Schirm.
+##
+## Geprueft wird deshalb an den Zahlen, nicht am Auge: ueber vier Schrittlaengen hinweg muss
+## sich die gezeichnete Haltung mehr als einmal aendern, und sie muss sich WIEDERHOLEN --
+## eine Folge, die nie zurueckkehrt, ist kein Zyklus. Ausserdem darf die gehende Figur nicht
+## merklich kleiner sein als die stehende: Aus den rohen Bildhoehen ergaeben sich zehn
+## Prozent, und die sah man bei jedem Losgehen als Sprung.
+func _laufzyklus(buehne) -> void:
+	Welt.neu()
+	buehne.betreten("piste")
+	await get_tree().process_frame
+
+	buehne.set("_geht", true)
+	buehne.set("_figur_pos", Vector2(640.0, 660.0))
+	buehne.set("_ziel", Vector2(1200.0, 660.0))        # nach rechts
+	var folge: Array = []
+	for i in range(40):
+		buehne.set("_schrittweg", float(i) * 8.0)
+		var h: Dictionary = buehne._figur_jetzt()
+		var kennung: String = "%s|%s" % [str(h.get("bild")), str(h.get("spiegel", false))]
+		if folge.is_empty() or folge[-1] != kennung:
+			folge.append(kennung)
+	var verschiedene: Dictionary = {}
+	for k in folge:
+		verschiedene[k] = true
+	if folge.size() < 3:
+		_fehler("Gang wechselt die Haltung nicht (nur %d Wechsel auf 320 px)" % folge.size())
+	elif verschiedene.size() < 2:
+		_fehler("Gang zeigt nur eine einzige Haltung")
+	else:
+		_sagen("Gang nach rechts: %d Haltungen, %d Wechsel auf 320 px" % [verschiedene.size(), folge.size()])
+	_geprueft += 1
+
+	buehne.set("_ziel", Vector2(80.0, 660.0))          # nach links
+	buehne.set("_schrittweg", 0.0)
+	var links_erste: Dictionary = buehne._figur_jetzt()
+	buehne.set("_ziel", Vector2(1200.0, 660.0))
+	var rechts_erste: Dictionary = buehne._figur_jetzt()
+	if str(links_erste.get("bild")) == str(rechts_erste.get("bild")) \
+			and bool(links_erste.get("spiegel")) == bool(rechts_erste.get("spiegel")):
+		_fehler("Links und rechts zeigen dasselbe Bild")
+	else:
+		_sagen("Links und rechts sind verschiedene Haltungen")
+	_geprueft += 1
+
+	# Hoehensprung beim Losgehen
+	buehne.set("_geht", false)
+	var steht: Dictionary = buehne._figur_jetzt()
+	buehne.set("_geht", true)
+	var geht: Dictionary = buehne._figur_jetzt()
+	var h_steht: float = float((steht["bild"] as Texture2D).get_height()) * float(steht["faktor"])
+	var h_geht: float = float((geht["bild"] as Texture2D).get_height()) * float(geht["faktor"])
+	var sprung: float = absf(h_steht - h_geht) / h_steht * 100.0
+	if sprung > 6.0:
+		_fehler("Figur springt beim Losgehen um %.1f %% in der Hoehe" % sprung)
+	else:
+		_sagen("Hoehensprung stehend->gehend: %.1f %% (stehend %.0f px, gehend %.0f px)"
+			% [sprung, h_steht, h_geht])
+	_geprueft += 1
+	buehne.set("_geht", false)
+
+
 ## Auf jede Figur klicken -- und zwar DORT, WO SIE GEMALT IST.
 ##
 ## Das ist die Probe auf den Fehler, der gemeldet wurde: Silas war unerreichbar, weil sein

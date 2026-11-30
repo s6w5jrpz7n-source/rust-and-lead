@@ -62,6 +62,22 @@ const HALTEN_SEK: float = 0.45
 ## Wie hoch die stehende Figur bei Massstab 1.0 gezeichnet wird.
 const FIGUR_HOEHE_SOLL: float = OrtDaten.FIGUR_HOEHE
 
+## Die gehende Figur ist etwas kleiner als die stehende -- im Schritt senkt sich der Kopf.
+##
+## Drei Prozent, und nicht die ZEHN, die sich aus den rohen Bildhoehen ergaeben: Das Standbild
+## ist 286 px hoch, die beiden Gehbilder 256 und 261. Mit einem gemeinsamen Faktor aus der
+## Standhoehe schrumpfte die Figur beim Losgehen um ein Zehntel und wuchs beim Stehenbleiben
+## zurueck -- bei jedem Schritt, den der Spieler macht. Jede Haltung bekommt deshalb ihren
+## eigenen Faktor auf eine gemeinsame Zielhoehe.
+const GANG_HOEHE: float = 0.97
+
+## Wie weit die Figur laeuft, bis die naechste Schrittphase dran ist -- bei Groesse 1.
+##
+## Der Takt haengt an der STRECKE, nicht an der Uhr. Sonst staksen Figuren, die langsam
+## laufen, und rennen im Stand, sobald man sie anhaelt. Mit der Tiefe waechst er mit: Wer
+## vorne im Bild doppelt so gross gezeichnet wird, hat auch doppelt so lange Beine.
+const SCHRITT_PX: float = 52.0
+
 ## Wie lange ein Satz mindestens steht, und wie viel Zeit je Zeichen dazukommt.
 const SATZ_MIN: float = 1.4
 const SATZ_JE_ZEICHEN: float = 0.045
@@ -119,7 +135,12 @@ var _sprites: Dictionary = {}
 ## `FIGUR_HOEHE` zu ziehen waere falsch: Die Laufbilder sind im Schritt ein paar Prozent
 ## niedriger als das Standbild, und genau so gehoert es sich -- wer sie alle gleich hoch
 ## macht, laesst die Figur beim Stehenbleiben wachsen.
-var _figur_bild: Dictionary = {}
+## Das Standbild und die beiden Gangreihen. Eine Reihe ist eine Liste von Phasen,
+## jede {bild, faktor, spiegel}.
+var _stand: Dictionary = {}
+var _gang: Dictionary = {}
+## Wie weit die Figur insgesamt gelaufen ist. Daraus kommt die Schrittphase.
+var _schrittweg: float = 0.0
 var _figur_faktor: float = 1.0
 
 ## Woher der Massstab kommt. Steht die Datei nicht da, bleibt es bei der Silhouette.
@@ -134,14 +155,73 @@ func _ready() -> void:
 
 
 ## Die drei Haltungen einmalig laden.
+## Die Haltungen laden -- und aus zwei Bildern vier Schrittphasen machen.
+##
+## Geliefert wurden drei Bilder: stehend von vorn, gehend nach links, gehend nach rechts.
+## Das sind RICHTUNGEN, keine Phasen. Beim Laufen stand deshalb ein einziges, eingefrorenes
+## Bild auf dem Schirm und rutschte ueber den Boden.
+##
+## Die beiden Gehbilder zeigen aber verschiedene Schritte: Bei einem fuehrt das nahe Bein,
+## beim anderen das ferne. Spiegelt man das rechte Bild, bekommt man eine nach LINKS gehende
+## Figur im anderen Schritt -- und damit einen Zweitakt je Richtung, ohne eine einzige neue
+## Zeichnung. Zwei Kontaktphasen sind kein voller Zyklus (es fehlt die Durchgangsphase, in
+## der die Beine beieinander stehen), aber sie lesen sich als Gehen, und ein stehendes Bild
+## tut das nicht.
+##
+## Liegen mehr Bilder da -- `held_walk_left_2.webp`, `_3`, ... --, werden die genommen und
+## der Spiegeltrick bleibt aussen vor. Dafuer ist er gedacht: als Brueckenloesung, die sich
+## selbst abschaltet.
 func _figuren_laden() -> void:
-	for haltung in ["stand", "walk_left", "walk_right"]:
-		var pfad: String = FIGUR_ORDNER + "held_" + haltung + ".webp"
-		if ResourceLoader.exists(pfad):
-			_figur_bild[haltung] = load(pfad) as Texture2D
-	var steht: Texture2D = _figur_bild.get("stand", null) as Texture2D
+	var steht: Texture2D = _bild_oder_null(FIGUR_ORDNER + "held_stand.webp")
 	if steht != null and steht.get_height() > 0:
-		_figur_faktor = FIGUR_HOEHE_SOLL / float(steht.get_height())
+		_stand = {"bild": steht, "faktor": FIGUR_HOEHE_SOLL / float(steht.get_height()),
+			"spiegel": false}
+		_figur_faktor = float(_stand["faktor"])
+
+	var links: Array = _phasen("walk_left")
+	var rechts: Array = _phasen("walk_right")
+	if links.size() == 1 and rechts.size() == 1:
+		_gang["links"] = [links[0], _gespiegelt(rechts[0])]
+		_gang["rechts"] = [rechts[0], _gespiegelt(links[0])]
+	else:
+		_gang["links"] = links
+		_gang["rechts"] = rechts
+
+
+func _bild_oder_null(pfad: String) -> Texture2D:
+	return (load(pfad) as Texture2D) if ResourceLoader.exists(pfad) else null
+
+
+## Alle Phasen einer Richtung: `held_walk_left.webp`, dann `_2`, `_3`, ... bis keine mehr da ist.
+func _phasen(name: String) -> Array:
+	var raus: Array = []
+	var n: int = 1
+	while true:
+		var zusatz: String = "" if n == 1 else "_%d" % n
+		var t: Texture2D = _bild_oder_null(FIGUR_ORDNER + "held_" + name + zusatz + ".webp")
+		if t == null or t.get_height() <= 0:
+			break
+		raus.append({"bild": t, "spiegel": false,
+			"faktor": FIGUR_HOEHE_SOLL * GANG_HOEHE / float(t.get_height())})
+		n += 1
+	return raus
+
+
+func _gespiegelt(phase: Dictionary) -> Dictionary:
+	var kopie: Dictionary = phase.duplicate()
+	kopie["spiegel"] = not bool(phase.get("spiegel", false))
+	return kopie
+
+
+## Welche Haltung gerade gezeichnet wird.
+func _figur_jetzt() -> Dictionary:
+	if not _geht:
+		return _stand
+	var reihe: Array = _gang.get("links" if _ziel.x < _figur_pos.x else "rechts", []) as Array
+	if reihe.is_empty():
+		return _stand
+	var laenge: float = maxf(8.0, SCHRITT_PX * OrtDaten.groesse_bei(_ort, _figur_pos.y))
+	return reihe[int(_schrittweg / laenge) % reihe.size()]
 
 
 # ── Ort betreten ──────────────────────────────────────────────────────────────
@@ -296,6 +376,10 @@ func _laufen(delta: float) -> void:
 				neu = nur_y
 			else:
 				neu = OrtDaten.naechster_punkt(_ort, neu)
+		# Die TATSAECHLICH zurueckgelegte Strecke zaehlen, nicht die beabsichtigte: Wer an
+		# einer Kante entlangrutscht, kommt weniger weit, und seine Beine sollen sich dann
+		# auch langsamer bewegen.
+		_schrittweg += _figur_pos.distance_to(neu)
 		_figur_pos = neu
 	queue_redraw()
 
@@ -619,28 +703,37 @@ func _sprite_laden(pfad: String) -> Texture2D:
 	return t
 
 
-## Welche Haltung gerade gilt.
-func _haltung() -> String:
-	if not _geht:
-		return "stand"
-	return "walk_left" if (_ziel.x < _figur_pos.x) else "walk_right"
-
-
 func _zeichne_figur() -> void:
 	var m: float = OrtDaten.groesse_bei(_ort, _figur_pos.y)
 
 	# Gemalte Figur, wenn es sie gibt.
-	var bild: Texture2D = _figur_bild.get(_haltung(), null) as Texture2D
+	var jetzt: Dictionary = _figur_jetzt()
+	var bild: Texture2D = jetzt.get("bild", null) as Texture2D
 	if bild != null:
-		var breite: float = float(bild.get_width()) * _figur_faktor * m
-		var hoehe: float = float(bild.get_height()) * _figur_faktor * m
+		var faktor: float = float(jetzt.get("faktor", _figur_faktor))
+		var breite: float = float(bild.get_width()) * faktor * m
+		var hoehe: float = float(bild.get_height()) * faktor * m
 		# Schatten zuerst, sonst liegt er auf den Stiefeln.
 		draw_set_transform(_figur_pos, 0.0, Vector2(1.0, 0.26))
 		draw_circle(Vector2.ZERO, breite * 0.42, Color(0.0, 0.0, 0.0, 0.30))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+		# Gewichtsverlagerung: gut ein Prozent Stauchung ueber den Schritt, am FUSS verankert.
+		#
+		# Nicht am Kopf wippen, sondern unten stauchen -- ein Wippen hebt die Stiefel vom
+		# Boden, und bei zwei Kontaktphasen steht immer mindestens ein Fuss auf. Ein Prozent
+		# klingt nach nichts und ist genau der Unterschied zwischen "laeuft" und "wird
+		# geschoben".
+		var stauch: float = 1.0
+		if _geht:
+			var takt: float = maxf(8.0, SCHRITT_PX * m)
+			stauch = 1.0 - 0.014 * absf(sin(_schrittweg / takt * PI))
+		var sx: float = -1.0 if bool(jetzt.get("spiegel", false)) else 1.0
+
 		# Verankert an den Fuessen, mittig -- `_figur_pos` ist der Standpunkt, nicht die Mitte.
-		draw_texture_rect(bild, Rect2(_figur_pos - Vector2(breite * 0.5, hoehe),
-			Vector2(breite, hoehe)), false)
+		draw_set_transform(_figur_pos, 0.0, Vector2(sx, stauch))
+		draw_texture_rect(bild, Rect2(Vector2(-breite * 0.5, -hoehe), Vector2(breite, hoehe)), false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
 
 	var h: float = OrtDaten.FIGUR_HOEHE * m
